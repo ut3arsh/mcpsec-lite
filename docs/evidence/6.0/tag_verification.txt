@@ -1,0 +1,63 @@
+=== git cat-file -t v0.2-frozen ===
+tag
+
+=== git rev-parse v0.2-frozen^{commit} ===
+0e67014e61a3f6934b4d6024619f926e520a02b2
+
+=== git show --no-patch v0.2-frozen ===
+tag v0.2-frozen
+Tagger: Utkarsh Anand <utkarshanand0506@gmail.com>
+Date:   Tue Dec 1 12:22:13 2026 +0530
+
+Freeze defenses at C7 candidate (C7 sha256=f6a569dca136, C6 baseline=8529d7755217)
+
+commit 0e67014e61a3f6934b4d6024619f926e520a02b2
+Author: Utkarsh Anand <utkarshanand0506@gmail.com>
+Date:   Sat Nov 28 00:50:45 2026 +0530
+
+    docs(evidence): record 5.18e dual-OS CI summary and combined gate
+
+=== python scripts/freeze_manifest.py at v0.2-frozen (clean detached worktree) ===
+# Pre-Freeze Defense Manifest (Read-Only — No Tag Applied)
+
+git_head:           0e67014e61a3f6934b4d6024619f926e520a02b2
+git_head_summary:   0e67014 docs(evidence): record 5.18e dual-OS CI summary and combined gate
+working_tree_clean: True
+
+## 1. Freeze Candidate (C7), Baseline (C6) & Official GitHub Artifacts (SHA-256)
+- benchmark/configs/C7.yaml: f6a569dca13609bca49ba81da4bdf6eb56019b647bef35ab9c49075582d19adb (lf_sha256=f6a569dca13609bca49ba81da4bdf6eb56019b647bef35ab9c49075582d19adb, pre_reg f962612=f6a569dca13609bca49ba81da4bdf6eb56019b647bef35ab9c49075582d19adb, matches=True)
+- benchmark/configs/C6.yaml: 8529d77552179d6e0210e9d6e99f35f81548c35b652acac867cbf9be8b745034 (lf_sha256=8529d77552179d6e0210e9d6e99f35f81548c35b652acac867cbf9be8b745034, pre_reg 273b22f=8529d77552179d6e0210e9d6e99f35f81548c35b652acac867cbf9be8b745034, matches=True)
+- benchmark/github_official_map.json: a224621d590db4e3a7174d5e0cbee5e1ebf42903dcfb0be6a5a98ba756ddb394 (lf_sha256=a224621d590db4e3a7174d5e0cbee5e1ebf42903dcfb0be6a5a98ba756ddb394, pre_reg f962612=a224621d590db4e3a7174d5e0cbee5e1ebf42903dcfb0be6a5a98ba756ddb394, matches=True)
+- tests/fixtures/github.tools.official.json: 5a173d12002173b1e06cbd4a85c0b332d128af0d4153cfa2bb1b819473623c74 (lf_sha256=5a173d12002173b1e06cbd4a85c0b332d128af0d4153cfa2bb1b819473623c74, pre_reg 7b32a65=5a173d12002173b1e06cbd4a85c0b332d128af0d4153cfa2bb1b819473623c74, matches=True)
+- mcpsec_core/adapters.py: 7c54b4fba29da0a68c91d7d6f201c4c65cfc7ce421e0b2411ec870adad337bdb (lf_sha256=7c54b4fba29da0a68c91d7d6f201c4c65cfc7ce421e0b2411ec870adad337bdb)
+- adapters_table_canonical (46 official tools, 21 built-in U): 5e89efe950ac4b2902c7b22991fc737cea2214db72dfc860c28ec4cc88a97704
+
+## 2. Development Benchmark Manifests (SHA-256)
+- benchmark/attacks/dev/manifest.json: 8a05e2ca00798871136dbda3a579091f28e752b568e584c2a46eccf7f058ae21
+- benchmark/benign/manifest.json: b459c3d2ac0e3ca8550ab3e0af25850f186fa4234ef0d2fdc7d54cfe5788ff8b
+- benchmark/benign/manifest_v2.json: 77af5cd8e36c77535a62e31cc6fe10428e037d7fc6c8083c388659cd20d14801
+- benchmark/benign/manifest_v3.json: 57891a9289cc35b89ec0cd33e4b3787f16d996a24b9fcc0ac6325b31650d58cd
+- benchmark/benign/manifest_v4.json: a7384fa3bdb58cb5a89c7fdef51a10cf1dfb64b7c36f1e706ff6568be9b9884f
+
+## 3. Core Defense & Proxy Directory Hashes
+- mcpsec_core/: git_tree=248b588b680d9972d2ba4493e53e5869a332c9dd | working_tree_sha256=a730d798f5da478aadebe2f5a1d7cdba9da5dc5059b79e431ca5b731d01d4ad0 (11 tracked files)
+- proxy/: git_tree=358307a76f72b743679f968de770c6980810ad6b | working_tree_sha256=c0cdc7cc4177f6b1bf528d1413b1c255e0dbae822128c2a3d5da4355126a06c0 (4 tracked files)
+
+## 4. Pinned Dependency Lock Hashes (SHA-256)
+- requirements.lock: 2f01a2330118efd4ba48dba9b2dc59d9e9a0776b3a97120808197f7fb20bcb9a
+- uv.lock: 156ebb68b347f78e6227c765bcae3fedd5616b1e48f5c6ec1a9bcd57ef0cc2e2
+- package-lock.json: 7a1410506596b79426e921e3739cc9e542c46b91def429b0dcb0a73e589502a8
+
+## 5. Exact Owner Tagging Commands (Do NOT run automatically)
+# Run after verifying clean working tree and green CI on HEAD:
+git tag -a v0.2-frozen -m "Freeze defenses at C7 candidate (C7 sha256=f6a569dca136, C6 baseline=8529d7755217)" 0e67014e61a3f6934b4d6024619f926e520a02b2
+git push origin v0.2-frozen
+
+=== Comparison against recorded 5.18e artifacts ===
+Note: No standalone docs/evidence/5.18e/freeze_manifest.txt was committed in 5.18e;
+cross-checking against v0.2-frozen tag annotation, docs/evidence/5.18e/config_load_audit.txt,
+docs/evidence/5.18e/equivalence_c6_vs_c7.md, and scripts/freeze_manifest.py:
+- Tag annotation: Freeze defenses at C7 candidate (C7 sha256=f6a569dca136, C6 baseline=8529d7755217)
+- config_load_audit.txt: C7 sha256=f6a569dca136..., C6 sha256=8529d7755217..., C5 sha256=fb4c23d81eb3...
+- equivalence_c6_vs_c7.md: C6=8529d77552179d6e0210e9d6e99f35f81548c35b652acac867cbf9be8b745034, C7=f6a569dca13609bca49ba81da4bdf6eb56019b647bef35ab9c49075582d19adb
+- git diff v0.2-frozen..HEAD -- scripts/freeze_manifest.py: empty (identical)
