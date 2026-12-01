@@ -81,8 +81,6 @@ def _init_tiny_frozen_repo(base: Path) -> Path:
         )
 
     _git("init")
-    _git("config", "user.email", "test@example.com")
-    _git("config", "user.name", "Test User")
     for entry in FROZEN_SCOPE_PATHS:
         target = repo / entry.rstrip("/")
         if entry.endswith("/"):
@@ -92,8 +90,16 @@ def _init_tiny_frozen_repo(base: Path) -> Path:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(f"# frozen {entry}\n", encoding="utf-8")
     _git("add", "-A")
-    _git("commit", "-m", "frozen")
-    _git("tag", "-a", DEFAULT_FREEZE_TAG, "-m", "freeze")
+    _git(
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "user.name=Test User",
+        "commit",
+        "-m",
+        "frozen",
+    )
+    _git("tag", DEFAULT_FREEZE_TAG)
     return repo
 
 

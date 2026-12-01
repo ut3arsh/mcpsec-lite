@@ -34,9 +34,6 @@ def _init_temp_frozen_repo(tmp_path: Path) -> Path:
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init")
-    _git(repo, "config", "user.email", "test@example.com")
-    _git(repo, "config", "user.name", "Test User")
-
     for entry in FROZEN_SCOPE_PATHS:
         target = repo / entry.rstrip("/")
         if entry.endswith("/"):
@@ -48,8 +45,17 @@ def _init_temp_frozen_repo(tmp_path: Path) -> Path:
 
     (repo / "README.md").write_text("# Non-frozen readme\n", encoding="utf-8")
     _git(repo, "add", "-A")
-    _git(repo, "commit", "-m", "initial frozen baseline")
-    _git(repo, "tag", "-a", DEFAULT_FREEZE_TAG, "-m", "freeze test")
+    _git(
+        repo,
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "user.name=Test User",
+        "commit",
+        "-m",
+        "initial frozen baseline",
+    )
+    _git(repo, "tag", DEFAULT_FREEZE_TAG)
     return repo
 
 
@@ -83,7 +89,16 @@ def test_verify_frozen_allows_non_scope_changes(baseline_frozen_repo: Path, tmp_
     repo = _copy_baseline(baseline_frozen_repo, tmp_path / "repo")
     (repo / "README.md").write_text("# Updated docs after freeze\n", encoding="utf-8")
     _git(repo, "add", "README.md")
-    _git(repo, "commit", "-m", "post-freeze doc edit")
+    _git(
+        repo,
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "user.name=Test User",
+        "commit",
+        "-m",
+        "post-freeze doc edit",
+    )
 
     assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 0
 
@@ -102,7 +117,16 @@ def test_verify_frozen_fails_on_modified_scope_in_worktree_and_head(
 
     # 2. Committed modification to HEAD also fails
     _git(repo, "add", "mcpsec_core/__init__.py")
-    _git(repo, "commit", "-m", "tamper frozen scope")
+    _git(
+        repo,
+        "-c",
+        "user.email=test@example.com",
+        "-c",
+        "user.name=Test User",
+        "commit",
+        "-m",
+        "tamper frozen scope",
+    )
     with pytest.raises(FrozenScopeError, match="committed"):
         verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo)
 

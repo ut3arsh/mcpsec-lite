@@ -81,12 +81,13 @@ def verify_frozen_scope(
     if not repo_root.exists():
         raise FrozenScopeError(f"Repository root does not exist: {repo_root}")
 
-    inside = _run_git(repo_root, "rev-parse", "--is-inside-work-tree")
-    if inside.lower() != "true":
-        raise FrozenScopeError(f"Not inside a git work tree: {repo_root}")
-
-    tag_commit = _run_git(repo_root, "rev-parse", "--verify", f"{clean_tag}^{{commit}}")
-    head_commit = _run_git(repo_root, "rev-parse", "--verify", "HEAD^{commit}")
+    resolved = _run_git(
+        repo_root, "rev-parse", "--verify", f"{clean_tag}^{{commit}}", "HEAD^{commit}"
+    )
+    resolved_lines = [ln.strip() for ln in resolved.splitlines() if ln.strip()]
+    if len(resolved_lines) != 2:
+        raise FrozenScopeError(f"Failed to resolve tag '{clean_tag}' and HEAD in {repo_root}")
+    tag_commit, head_commit = resolved_lines[0], resolved_lines[1]
 
     # Fail closed if any expected frozen path is missing from the tag commit itself.
     tree_output = _run_git(
