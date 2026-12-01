@@ -11,11 +11,14 @@ Fails closed (non-zero exit) on:
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 DEFAULT_FREEZE_TAG = "v0.2-frozen"
+_SAFE_TAG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]*$")
+_HEX_OID_RE = re.compile(r"^[0-9a-f]{40,64}$")
 
 FROZEN_SCOPE_PATHS: tuple[str, ...] = (
     "mcpsec_core/",
@@ -75,14 +78,19 @@ def verify_frozen_scope(
     Returns (tag_commit_sha, head_commit_sha) on success; raises FrozenScopeError otherwise.
     """
     clean_tag = tag.strip()
-    if not clean_tag or clean_tag.startswith("-"):
+    if not clean_tag or ".." in clean_tag or not _SAFE_TAG_RE.fullmatch(clean_tag):
         raise FrozenScopeError(f"Invalid freeze tag name: {tag!r}")
 
     if not repo_root.exists():
         raise FrozenScopeError(f"Repository root does not exist: {repo_root}")
 
-    tag_commit = _run_git(repo_root, "rev-parse", "--verify", f"{clean_tag}^{{commit}}")
-    head_commit = _run_git(repo_root, "rev-parse", "--verify", "HEAD^{commit}")
+    resolved = _run_git(repo_root, "rev-parse", f"{clean_tag}^{{commit}}", "HEAD^{commit}")
+    resolved_lines = [ln.strip() for ln in resolved.splitlines() if ln.strip()]
+    if len(resolved_lines) != 2 or not all(_HEX_OID_RE.fullmatch(ln) for ln in resolved_lines):
+        raise FrozenScopeError(
+            f"Failed to resolve rev-parse tag '{clean_tag}' and HEAD in {repo_root}"
+        )
+    tag_commit, head_commit = resolved_lines[0], resolved_lines[1]
 
     # Fail closed if any expected frozen path is missing from the tag commit itself.
     tree_output = _run_git(

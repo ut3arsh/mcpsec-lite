@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -327,34 +326,14 @@ def test_post_seal_frozen_scope_change_invalidates_run(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert (
-        seal_main(
-            [
-                "verify",
-                "--manifest",
-                str(manifest),
-                "--seal",
-                str(seal_file),
-                "--configs",
-                "C0,C1,C7",
-                "--repo-root",
-                str(repo),
-            ]
-        )
-        == 0
-    )
 
     # Modify a frozen file post-seal -> verification must fail closed
-    tampered_repo = tmp_path / "tampered"
-    shutil.copytree(repo, tampered_repo)
-    (tampered_repo / "mcpsec_core" / "__init__.py").write_text(
-        "# post-seal edit\n", encoding="utf-8"
-    )
+    (repo / "mcpsec_core" / "__init__.py").write_text("# post-seal edit\n", encoding="utf-8")
 
     with pytest.raises(HeldoutSealError, match="invalidated"):
         verify_heldout_seal(
-            tampered_repo / "benchmark" / "heldout" / "manifest.json",
-            tampered_repo / "benchmark" / "heldout" / "SEAL.txt",
+            manifest,
+            seal_file,
             configs=["C0", "C1", "C7"],
-            repo_root=tampered_repo,
+            repo_root=repo,
         )

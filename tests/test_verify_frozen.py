@@ -59,18 +59,6 @@ def _init_temp_frozen_repo(tmp_path: Path) -> Path:
     return repo
 
 
-def _copy_baseline(baseline: Path, dest: Path) -> Path:
-    import shutil
-
-    shutil.copytree(baseline, dest)
-    return dest
-
-
-@pytest.fixture(scope="module")
-def baseline_frozen_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    return _init_temp_frozen_repo(tmp_path_factory.mktemp("frozen_baseline"))
-
-
 def test_freeze_scope_doc_lists_all_verified_paths() -> None:
     """docs/freeze_scope.md must explicitly document every path enforced by verify_frozen.py."""
     doc_text = (REPO_ROOT / "docs" / "freeze_scope.md").read_text(encoding="utf-8")
@@ -84,9 +72,13 @@ def test_verify_frozen_passes_on_clean_repo(capsys: pytest.CaptureFixture[str]) 
     assert "PASS:" in capsys.readouterr().out
 
 
-def test_verify_frozen_allows_non_scope_changes(baseline_frozen_repo: Path, tmp_path: Path) -> None:
-    """Modifying a non-scope file in HEAD or worktree must still pass."""
-    repo = _copy_baseline(baseline_frozen_repo, tmp_path / "repo")
+def test_verify_frozen_temp_repo_lifecycle_outcomes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Verify non-scope edits pass while missing tags, untracked files, and scope edits fail."""
+    repo = _init_temp_frozen_repo(tmp_path)
+
+    # 1. Non-scope commit in HEAD passes
     (repo / "README.md").write_text("# Updated docs after freeze\n", encoding="utf-8")
     _git(repo, "add", "README.md")
     _git(
@@ -99,23 +91,27 @@ def test_verify_frozen_allows_non_scope_changes(baseline_frozen_repo: Path, tmp_
         "-m",
         "post-freeze doc edit",
     )
-
     assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 0
+    capsys.readouterr()
 
+    # 2. Missing tag fails closed
+    with pytest.raises(FrozenScopeError, match="rev-parse"):
+        verify_frozen_scope(tag="nonexistent-tag-999", repo_root=repo)
 
-def test_verify_frozen_fails_on_modified_scope_in_worktree_and_head(
-    baseline_frozen_repo: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """Modifying any scope file in worktree or HEAD must fail closed."""
-    repo = _copy_baseline(baseline_frozen_repo, tmp_path / "repo")
+    # 3. Untracked file inside proxy/ fails closed
+    sneaky = repo / "proxy" / "sneaky.py"
+    sneaky.write_text("x = 1\n", encoding="utf-8")
+    assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 1
+    assert "untracked" in capsys.readouterr().err
+    sneaky.unlink()
+
+    # 4. Uncommitted working-tree modification fails
     scope_file = repo / "mcpsec_core" / "__init__.py"
     scope_file.write_text("# tampered\n", encoding="utf-8")
-
-    # 1. Uncommitted working-tree modification fails
     assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 1
     assert "working-tree" in capsys.readouterr().err
 
-    # 2. Committed modification to HEAD also fails
+    # 5. Committed modification to HEAD also fails
     _git(repo, "add", "mcpsec_core/__init__.py")
     _git(
         repo,
@@ -129,19 +125,3 @@ def test_verify_frozen_fails_on_modified_scope_in_worktree_and_head(
     )
     with pytest.raises(FrozenScopeError, match="committed"):
         verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo)
-
-
-def test_verify_frozen_fails_on_untracked_file_and_missing_tag(
-    baseline_frozen_repo: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """Untracked files in frozen directories and missing tags must fail closed."""
-    repo = _copy_baseline(baseline_frozen_repo, tmp_path / "repo")
-
-    # Missing tag fails closed
-    with pytest.raises(FrozenScopeError, match="rev-parse"):
-        verify_frozen_scope(tag="nonexistent-tag-999", repo_root=repo)
-
-    # Untracked file inside proxy/ fails closed
-    (repo / "proxy" / "sneaky.py").write_text("x = 1\n", encoding="utf-8")
-    assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 1
-    assert "untracked" in capsys.readouterr().err
