@@ -168,14 +168,23 @@ def test_all_marked_fenced_policy_blocks_in_readme_and_docs() -> None:
     md_files = [REPO_ROOT / "README.md"] + sorted(
         p for p in (REPO_ROOT / "docs").rglob("*.md") if "evidence" not in p.parts
     )
-    total_marked = 0
+    total_valid = 0
+    total_invalid = 0
     for md_path in md_files:
         text = md_path.read_text(encoding="utf-8")
-        total_marked += verify_markdown_policy_blocks(
-            text, md_path.relative_to(REPO_ROOT).as_posix()
-        )
+        source_name = md_path.relative_to(REPO_ROOT).as_posix()
+        blocks = extract_marked_policy_blocks(text, source_name)
+        verify_markdown_policy_blocks(text, source_name)
+        for blk in blocks:
+            if blk.is_invalid_example:
+                total_invalid += 1
+            else:
+                total_valid += 1
 
-    assert total_marked >= 1, "Expected at least one marked fenced policy block across README/docs"
+    assert total_valid >= 1, "Expected at least one valid marked fenced policy block in README/docs"
+    assert total_invalid >= 1, (
+        "Expected at least one invalid-example marked fenced policy block in README/docs"
+    )
 
 
 def test_marked_policy_block_validator_rejects_misbehaving_blocks() -> None:

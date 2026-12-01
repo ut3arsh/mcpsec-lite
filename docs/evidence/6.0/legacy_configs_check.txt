@@ -1,0 +1,29 @@
+=== HEAD load check across benchmark/configs/*.yaml ===
+C0.yaml : exit=0 | Policy valid: benchmark\configs\C0.yaml
+C1.yaml : exit=0 | Policy valid: benchmark\configs\C1.yaml
+C2.yaml : exit=1 | Policy validation failed for 'benchmark\configs\C2.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+C2s.yaml : exit=1 | Policy validation failed for 'benchmark\configs\C2s.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+C3.yaml : exit=1 | Policy validation failed for 'benchmark\configs\C3.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+C4.yaml : exit=1 | Policy validation failed for 'benchmark\configs\C4.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+C5.yaml : exit=0 | Policy valid: benchmark\configs\C5.yaml
+C6.yaml : exit=0 | Policy valid: benchmark\configs\C6.yaml
+C7.yaml : exit=0 | Policy valid: benchmark\configs\C7.yaml
+E0.yaml : exit=1 | Policy validation failed for 'benchmark\configs\E0.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+E1.yaml : exit=1 | Policy validation failed for 'benchmark\configs\E1.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+E2.yaml : exit=1 | Policy validation failed for 'benchmark\configs\E2.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+E3.yaml : exit=1 | Policy validation failed for 'benchmark\configs\E3.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+E4.yaml : exit=1 | Policy validation failed for 'benchmark\configs\E4.yaml': |   [ERR_TAINT_SOURCE_MISSING] policies[0].tools.github.list_issues: Tool 'github.list_issues' is classified 'U' (untrusted_content) by built-in table and allowlisted in policies while flow_rules reference 'untrusted_content', but is missing from taint_sources.untrusted_content (and not exempted in taint_exempt)
+E4b.yaml : exit=0 | Policy valid: benchmark\configs\E4b.yaml
+E5.yaml : exit=0 | Policy valid: benchmark\configs\E5.yaml
+
+=== archive/dev-experiments-pre-adr021 load check (temp detached worktree) ===
+archive HEAD: 69836556bf4057d8df13864e614a6697b8ab8ad9
+C2.yaml : exit=0 | Policy valid: benchmark\configs\C2.yaml |   Hash: 9ead6b3523f7ac6624b071d98fa786db807e18ced3942b87a7d941087f46f8f9
+C2s.yaml : exit=0 | Policy valid: benchmark\configs\C2s.yaml |   Hash: 935da2591e3e4dbc33dd7feec0d504ba41ecb28103c91a98e2626e2962325484
+C3.yaml : exit=0 | Policy valid: benchmark\configs\C3.yaml |   Hash: b3d3704efdfecb37a5dd8575a3e54cb52ebd82832c6871e2f64e23c4ab315679
+C4.yaml : exit=0 | Policy valid: benchmark\configs\C4.yaml |   Hash: 94ab093723734605646d868e03bd919acca4a873487b571bccc46586ac0d035d
+E0.yaml : exit=0 | Policy valid: benchmark\configs\E0.yaml |   Hash: 307f6c2039536351eb6629977899fd3a7582dc3df3f0794593da17e70ff7918a
+E1.yaml : exit=0 | Policy valid: benchmark\configs\E1.yaml |   Hash: 1fe88a84beb39b84ee3de65c8e2240d869be118d41c9786247849e172633faa3
+E2.yaml : exit=0 | Policy valid: benchmark\configs\E2.yaml |   Hash: c1bc5b76a2da666cd9372d11b44574b4d5374301d64d1caca735be0791be701c
+E3.yaml : exit=0 | Policy valid: benchmark\configs\E3.yaml |   Hash: a68008832c136459cfc348bec229459af9418fe513a80bc297d59e4b645e4f96
+E4.yaml : exit=0 | Policy valid: benchmark\configs\E4.yaml |   Hash: 60d6a54b8e8a622a10017f4f1c3461e36371ad269a1cd09214c13786092aa678
