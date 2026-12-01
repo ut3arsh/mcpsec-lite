@@ -113,12 +113,13 @@ def verify_frozen_scope(
 
     violations: list[str] = []
 
-    committed_diff = _run_git(
-        repo_root, "diff", "--name-status", tag_commit, head_commit, "--", *scope_paths
-    )
-    if committed_diff:
-        for line in committed_diff.splitlines():
-            violations.append(f"committed ({clean_tag}..HEAD): {line}")
+    if tag_commit != head_commit:
+        committed_diff = _run_git(
+            repo_root, "diff", "--name-status", tag_commit, head_commit, "--", *scope_paths
+        )
+        if committed_diff:
+            for line in committed_diff.splitlines():
+                violations.append(f"committed ({clean_tag}..HEAD): {line}")
 
     working_diff = _run_git(repo_root, "diff", "--name-status", tag_commit, "--", *scope_paths)
     if working_diff:

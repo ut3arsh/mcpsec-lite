@@ -29,12 +29,15 @@ def _git(cwd: Path, *args: str) -> str:
     return proc.stdout.strip()
 
 
+_TEST_SCOPE_PATHS: tuple[str, ...] = ("mcpsec_core/", "proxy/", "cli/approve_cli.py")
+
+
 def _init_temp_frozen_repo(tmp_path: Path) -> Path:
-    """Create a tiny fast git repository containing every frozen scope entry + a tag."""
+    """Create a tiny fast git repository containing subset scope entries + a tag."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init")
-    for entry in FROZEN_SCOPE_PATHS:
+    for entry in _TEST_SCOPE_PATHS:
         target = repo / entry.rstrip("/")
         if entry.endswith("/"):
             target.mkdir(parents=True, exist_ok=True)
@@ -72,9 +75,7 @@ def test_verify_frozen_passes_on_clean_repo(capsys: pytest.CaptureFixture[str]) 
     assert "PASS:" in capsys.readouterr().out
 
 
-def test_verify_frozen_temp_repo_lifecycle_outcomes(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_verify_frozen_temp_repo_lifecycle_outcomes(tmp_path: Path) -> None:
     """Verify non-scope edits pass while missing tags, untracked files, and scope edits fail."""
     repo = _init_temp_frozen_repo(tmp_path)
 
@@ -91,25 +92,26 @@ def test_verify_frozen_temp_repo_lifecycle_outcomes(
         "-m",
         "post-freeze doc edit",
     )
-    assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 0
-    capsys.readouterr()
+    verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
 
     # 2. Missing tag fails closed
     with pytest.raises(FrozenScopeError, match="rev-parse"):
-        verify_frozen_scope(tag="nonexistent-tag-999", repo_root=repo)
+        verify_frozen_scope(
+            tag="nonexistent-tag-999", repo_root=repo, scope_paths=_TEST_SCOPE_PATHS
+        )
 
     # 3. Untracked file inside proxy/ fails closed
     sneaky = repo / "proxy" / "sneaky.py"
     sneaky.write_text("x = 1\n", encoding="utf-8")
-    assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 1
-    assert "untracked" in capsys.readouterr().err
+    with pytest.raises(FrozenScopeError, match="untracked"):
+        verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
     sneaky.unlink()
 
     # 4. Uncommitted working-tree modification fails
     scope_file = repo / "mcpsec_core" / "__init__.py"
     scope_file.write_text("# tampered\n", encoding="utf-8")
-    assert main(["--tag", DEFAULT_FREEZE_TAG, "--repo-root", str(repo)]) == 1
-    assert "working-tree" in capsys.readouterr().err
+    with pytest.raises(FrozenScopeError, match="working-tree"):
+        verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
 
     # 5. Committed modification to HEAD also fails
     _git(repo, "add", "mcpsec_core/__init__.py")
@@ -124,4 +126,4 @@ def test_verify_frozen_temp_repo_lifecycle_outcomes(
         "tamper frozen scope",
     )
     with pytest.raises(FrozenScopeError, match="committed"):
-        verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo)
+        verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
