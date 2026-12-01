@@ -75,19 +75,14 @@ def verify_frozen_scope(
     Returns (tag_commit_sha, head_commit_sha) on success; raises FrozenScopeError otherwise.
     """
     clean_tag = tag.strip()
-    if not clean_tag:
-        raise FrozenScopeError("Freeze tag name cannot be empty")
+    if not clean_tag or clean_tag.startswith("-"):
+        raise FrozenScopeError(f"Invalid freeze tag name: {tag!r}")
 
     if not repo_root.exists():
         raise FrozenScopeError(f"Repository root does not exist: {repo_root}")
 
-    resolved = _run_git(
-        repo_root, "rev-parse", "--verify", f"{clean_tag}^{{commit}}", "HEAD^{commit}"
-    )
-    resolved_lines = [ln.strip() for ln in resolved.splitlines() if ln.strip()]
-    if len(resolved_lines) != 2:
-        raise FrozenScopeError(f"Failed to resolve tag '{clean_tag}' and HEAD in {repo_root}")
-    tag_commit, head_commit = resolved_lines[0], resolved_lines[1]
+    tag_commit = _run_git(repo_root, "rev-parse", "--verify", f"{clean_tag}^{{commit}}")
+    head_commit = _run_git(repo_root, "rev-parse", "--verify", "HEAD^{commit}")
 
     # Fail closed if any expected frozen path is missing from the tag commit itself.
     tree_output = _run_git(
