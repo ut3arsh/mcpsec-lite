@@ -1,0 +1,8 @@
+=== Outcome 1: Clean main repo against v0.2-frozen ===
+exit_code=0
+PASS: Frozen scope (18 scope entries) unchanged between v0.2-frozen (0e67014e61a3) and HEAD (4f0b0896ecb1).
+
+=== Outcome 2: Temp copy (detached worktree of HEAD) with modified scope file (mcpsec_core/policy.py) ===
+exit_code=1
+FAIL: Frozen scope differs from 'v0.2-frozen' (0e67014e61a3):
+  - working-tree (v0.2-frozen..WORKTREE): M	mcpsec_core/policy.py
