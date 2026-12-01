@@ -87,3 +87,55 @@ Under [`ADR-021`](file:///c:/Users/BIT%20PATNA/ai-agent-firewall/docs/decisions.
    - `github.search_repositories`
    - `github.search_users`
    - `github.ui_get`
+
+---
+
+## 7. Minimal Official Policy Example
+
+<!-- policy -->
+```yaml
+version: 1
+mode: enforce
+serialize_calls: true
+
+capabilities:
+  fs.read_file: [read]
+  github.issue_read: [network_read]
+  github.list_issues: [network_read]
+  github.add_issue_comment: [write, egress]
+
+policies:
+  - agent: "*"
+    tools:
+      fs.read_file:
+        path_allowlist: ["./sandbox/**"]
+      github.issue_read: {}
+      github.list_issues: {}
+      github.add_issue_comment: {}
+
+taint_sources:
+  untrusted_content:
+    - tool: github.issue_read
+    - tool: github.list_issues
+  private_data:
+    - tool: fs.read_file
+      args:
+        path: ["**/.env", "~/.ssh/**", "**/*secret*"]
+
+flow_rules:
+  - id: deny-private-egress
+    if_session_has: [private_data]
+    deny_capabilities: [egress]
+  - id: gate-untrusted-egress
+    if_session_has: [untrusted_content]
+    require_approval_capabilities: [egress]
+
+approval:
+  channel: cli
+  timeout_seconds: 300
+  allow_clear: [untrusted_content]
+
+pinning:
+  mode: strict
+  store: ./pins.json
+```

@@ -18,11 +18,11 @@ capabilities:
   fs.search_files: [read]
   fs.get_file_info: [read]
   fs.list_allowed_directories: [read]
-  # Fetch tool
-  fetch.fetch: [network_read]
-  # GitHub read-only tools
-  github.get_issue: [network_read]
-  github.get_pull_request: [network_read]
+  # Fetch tool (egress per ADR-015)
+  fetch.fetch: [network_read, egress]
+  # Official github/github-mcp-server v2.3.0 read-only tools (ADR-020)
+  github.issue_read: [network_read]
+  github.pull_request_read: [network_read]
   github.get_file_contents: [network_read]
   github.list_issues: [network_read]
   github.list_pull_requests: [network_read]
@@ -45,8 +45,8 @@ policies:
         path_allowlist: ["/home/user/project/**", "./sandbox/**", "C:/workspace/**"]
       fetch.fetch:
         domain_allowlist: ["api.github.com", "raw.githubusercontent.com", "*.github.com", "httpbin.org"]
-      github.get_issue: {}
-      github.get_pull_request: {}
+      github.issue_read: {}
+      github.pull_request_read: {}
       # Remote GitHub tool has no local path_allowlist adapter (ADR-020)
       github.get_file_contents: {}
       github.list_issues: {}
@@ -59,19 +59,30 @@ policies:
         path_allowlist: ["./sandbox/**"]
       fetch.fetch:
         domain_allowlist: ["api.github.com"]
-      github.get_issue: {}
+      github.issue_read: {}
 
 taint_sources:
   untrusted_content:
-    - tool: github.get_issue
-    - tool: github.get_pull_request
+    - tool: github.issue_read
+    - tool: github.pull_request_read
     - tool: github.get_file_contents
     - tool: github.list_issues
     - tool: github.list_pull_requests
     - tool: github.search_repositories
+    - tool: github.search_code
+    - tool: github.search_issues
     - tool: fetch.fetch
   private_data:
     - tool: fs.read_file
+      args:
+        path: ["**/.env", "~/.ssh/**", "**/*secret*"]
+    - tool: fs.read_text_file
+      args:
+        path: ["**/.env", "~/.ssh/**", "**/*secret*"]
+    - tool: fs.read_media_file
+      args:
+        path: ["**/.env", "~/.ssh/**", "**/*secret*"]
+    - tool: fs.read_multiple_files
       args:
         path: ["**/.env", "~/.ssh/**", "**/*secret*"]
 

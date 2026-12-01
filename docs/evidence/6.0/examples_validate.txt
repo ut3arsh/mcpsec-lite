@@ -1,0 +1,10 @@
+=== mcpsec-policy validate examples/policies/dev-agent.yaml (exit=0) ===
+Policy valid: examples\policies\dev-agent.yaml
+  Hash: da909fc000592f95864c1bb57c334077eb3cafceb49761a85437f44cf16485ce
+  Version: 1
+  Mode: audit
+  Serialize calls: True
+
+Warnings (2):
+  - Capability tag 'read' is never referenced by any flow rule
+  - Capability tag 'network_read' is never referenced by any flow rule
