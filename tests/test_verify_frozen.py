@@ -100,20 +100,19 @@ def test_verify_frozen_temp_repo_lifecycle_outcomes(tmp_path: Path) -> None:
             tag="nonexistent-tag-999", repo_root=repo, scope_paths=_TEST_SCOPE_PATHS
         )
 
-    # 3. Untracked file inside proxy/ fails closed
+    # 3. Untracked file in proxy/ AND uncommitted working-tree modification both fail closed
     sneaky = repo / "proxy" / "sneaky.py"
     sneaky.write_text("x = 1\n", encoding="utf-8")
-    with pytest.raises(FrozenScopeError, match="untracked"):
-        verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
-    sneaky.unlink()
-
-    # 4. Uncommitted working-tree modification fails
     scope_file = repo / "mcpsec_core" / "__init__.py"
     scope_file.write_text("# tampered\n", encoding="utf-8")
-    with pytest.raises(FrozenScopeError, match="working-tree"):
+    with pytest.raises(FrozenScopeError) as exc_wt:
         verify_frozen_scope(tag=DEFAULT_FREEZE_TAG, repo_root=repo, scope_paths=_TEST_SCOPE_PATHS)
+    err_text = str(exc_wt.value)
+    assert "untracked" in err_text
+    assert "working-tree" in err_text
+    sneaky.unlink()
 
-    # 5. Committed modification to HEAD also fails
+    # 4. Committed modification to HEAD also fails
     _git(repo, "add", "mcpsec_core/__init__.py")
     _git(
         repo,
