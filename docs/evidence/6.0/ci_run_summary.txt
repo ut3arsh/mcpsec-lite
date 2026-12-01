@@ -1,0 +1,199 @@
+CI Run: 46689898759 (https://github.com/ut3arsh/mcpsec-lite/actions/runs/46689898759)
+Commit: 1cc0658843e2aa994b71ece78f04a94ef7b3134d
+
+| Job | Status | Conclusion | Annotations |
+|---|---|---|---|
+| Combined Coverage Gate | completed | success | 0 |
+| Test & Lint (ubuntu-24.04 / Python 3.13) | completed | success | 0 |
+| Test & Lint (windows-2022 / Python 3.14) | completed | success | 0 |
+| Test & Lint (windows-2022 / Python 3.13) | completed | success | 0 |
+| Test & Lint (ubuntu-24.04 / Python 3.12) | completed | success | 0 |
+| Test & Lint (windows-2022 / Python 3.11) | completed | success | 0 |
+| Test & Lint (ubuntu-24.04 / Python 3.11) | completed | success | 0 |
+| Test & Lint (ubuntu-24.04 / Python 3.14) | completed | success | 0 |
+| Test & Lint (windows-2022 / Python 3.12) | completed | success | 0 |
+| Verify Frozen Scope | completed | success | 0 |
+
+Total annotations across all 10 jobs: 0
+
+=== verify-frozen step output ===
+Verify Frozen Scope	Set up job	﻿2026-12-01T16:20:13.2196669Z Current runner version: '2.338.2'
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2217784Z ##[group]Runner Image Provisioner
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2218718Z Hosted Compute Agent
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2219226Z Version: 20261111.635
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2219868Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2220502Z Build Date: 2026-11-11T01:49:01Z
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2221075Z Worker ID: {87c055aa-ab0f-4fe6-b606-9e6d48199ca1}
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2221705Z Region: westus3
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2222181Z Cloud: Azure
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2222649Z ##[endgroup]
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2223773Z ##[group]Operating System
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2224295Z Ubuntu
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2224780Z 24.04.5
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2225246Z LTS
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2225724Z ##[endgroup]
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2226274Z ##[group]Runner Image
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2226786Z Image: ubuntu-24.04
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2227320Z Version: 20261122.23.1
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2228210Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2229810Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2230600Z ##[endgroup]
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2231600Z ##[group]GITHUB_TOKEN Permissions
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2233182Z Contents: read
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2233751Z Metadata: read
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2234250Z Packages: read
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2234722Z ##[endgroup]
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2236409Z Secret source: Actions
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2237250Z Cache mode: write
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2237900Z Prepare workflow directory
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2524811Z Prepare all required actions
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.2594227Z Getting action download info
+Verify Frozen Scope	Set up job	2026-12-01T16:20:13.6354959Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Verify Frozen Scope	Set up job	2026-12-01T16:20:14.0803404Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+Verify Frozen Scope	Set up job	2026-12-01T16:20:14.2965983Z Complete job name: Verify Frozen Scope
+Verify Frozen Scope	Check out repository	﻿2026-12-01T16:20:14.3660482Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3661440Z with:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3661831Z   fetch-depth: 0
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3662257Z   repository: ut3arsh/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3665730Z   token: ***
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3666133Z   ssh-strict: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3666526Z   ssh-user: git
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3666924Z   persist-credentials: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3667364Z   clean: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3667764Z   sparse-checkout-cone-mode: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3668363Z   fetch-tags: false
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3668767Z   show-progress: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3669175Z   lfs: false
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3669559Z   submodules: false
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3669956Z   set-safe-directory: true
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3670395Z   allow-unsafe-pr-checkout: false
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:14.3671026Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.4705168Z Syncing repository: ut3arsh/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.4706994Z ##[group]Getting Git version info
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.4707684Z Working directory is '/home/runner/work/mcpsec-lite/mcpsec-lite'
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.4708792Z [command]/usr/bin/git version
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.5842152Z git version 2.56.1
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.5858824Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.5869849Z Temporarily overriding HOME='/home/runner/work/_temp/357fa56c-8789-44e9-a833-ed115de24400' before making global git config changes
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.5870963Z Adding repository directory to the temporary git global config as a safe directory
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.5876320Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mcpsec-lite/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6075750Z Deleting the contents of '/home/runner/work/mcpsec-lite/mcpsec-lite'
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6078581Z ##[group]Determining repository object format
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6079816Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6080228Z ##[group]Initializing the repository
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6084275Z [command]/usr/bin/git init /home/runner/work/mcpsec-lite/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6721038Z hint: Using 'master' as the name for the initial branch. This default branch name
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6721706Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6722162Z hint: to use in all of your new repositories, which will suppress this warning,
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6722521Z hint: call:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6722740Z hint:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6723013Z hint: 	git config --global init.defaultBranch <name>
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6723308Z hint:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6723606Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6724039Z hint: 'development'. The just-created branch can be renamed via this command:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6724370Z hint:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6724577Z hint: 	git branch -m <name>
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6724846Z hint:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6725145Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6803722Z Initialized empty Git repository in /home/runner/work/mcpsec-lite/mcpsec-lite/.git/
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.6812730Z [command]/usr/bin/git remote add origin https://github.com/ut3arsh/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7025409Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7026081Z ##[group]Disabling automatic garbage collection
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7028913Z [command]/usr/bin/git config --local gc.auto 0
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7066345Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7066895Z ##[group]Setting up auth
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7069280Z Removing SSH command configuration
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7072209Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.7110917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9007668Z Removing HTTP extra header
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9014209Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9053785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9276838Z Removing includeIf entries pointing to credentials config files
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9280221Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9317617Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9521821Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9563125Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git.path /home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9599556Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9637067Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9674076Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9709659Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9710144Z ##[group]Fetching the repository
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:16.9715463Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0143722Z From https://github.com/ut3arsh/mcpsec-lite
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0144143Z  * [new branch]      main        -> origin/main
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0144570Z  * [new tag]         archive/dev-experiments-pre-adr021 -> archive/dev-experiments-pre-adr021
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0144941Z  * [new tag]         v0.2-frozen -> v0.2-frozen
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0154981Z [command]/usr/bin/git branch --list --remote origin/main
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0196470Z   origin/main
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0203487Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0233667Z 1cc0658843e2aa994b71ece78f04a94ef7b3134d
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0238953Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0239968Z ##[group]Determining the checkout info
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0240535Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0242161Z [command]/usr/bin/git sparse-checkout disable
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0393103Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0430175Z ##[group]Checking out the ref
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0433761Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0760946Z Switched to a new branch 'main'
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0811380Z branch 'main' set up to track 'origin/main'.
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0818557Z ##[endgroup]
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0864940Z [command]/usr/bin/git log -1 --format=%H
+Verify Frozen Scope	Check out repository	2026-12-01T16:20:18.0896904Z 1cc0658843e2aa994b71ece78f04a94ef7b3134d
+Verify Frozen Scope	Set up Python	﻿2026-12-01T16:20:18.1125396Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1125716Z with:
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1125882Z   python-version: 3.12
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1126067Z   check-latest: false
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1128443Z   token: ***
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1128676Z   update-environment: true
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1128891Z   allow-prereleases: false
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1129086Z   freethreaded: false
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.1129266Z ##[endgroup]
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.2121522Z ##[group]Installed versions
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.2532592Z Successfully set up CPython (3.12.16)
+Verify Frozen Scope	Set up Python	2026-12-01T16:20:18.2533313Z ##[endgroup]
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	﻿2026-12-01T16:20:18.2763027Z ##[group]Run python scripts/verify_frozen.py --tag v0.2-frozen
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2763883Z [36;1mpython scripts/verify_frozen.py --tag v0.2-frozen[0m
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2852209Z shell: /usr/bin/bash -e {0}
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2852442Z env:
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2852682Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2853039Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2853382Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2853687Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2853990Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2854280Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.2854530Z ##[endgroup]
+Verify Frozen Scope	Verify frozen scope unchanged since v0.2-frozen	2026-12-01T16:20:18.7476156Z PASS: Frozen scope (18 scope entries) unchanged between v0.2-frozen (0e67014e61a3) and HEAD (1cc0658843e2).
+Verify Frozen Scope	Post Set up Python	﻿2026-12-01T16:20:18.7649631Z Post job cleanup.
+Verify Frozen Scope	Post Check out repository	﻿2026-12-01T16:20:18.8733938Z Post job cleanup.
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9504316Z [command]/usr/bin/git version
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9541059Z git version 2.56.1
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9569336Z Temporarily overriding HOME='/home/runner/work/_temp/76fdf7ae-e084-41a5-ac82-69c4787a3d82' before making global git config changes
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9570433Z Adding repository directory to the temporary git global config as a safe directory
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9572828Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mcpsec-lite/mcpsec-lite
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9602438Z Removing SSH command configuration
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9607444Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9638903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9897698Z Removing HTTP extra header
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9903277Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:18.9973483Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0301639Z Removing includeIf entries pointing to credentials config files
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0307926Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0348036Z includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0349550Z includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git/worktrees/*.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0350364Z includeif.gitdir:/github/workspace/.git.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0351006Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0356357Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0395348Z /home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0406309Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-af440b38\-ed86\-42fb\-8065\-f7b30253a2c7\.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0479134Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git/worktrees/*.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0539511Z /home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0550003Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/mcpsec-lite/mcpsec-lite/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-af440b38\-ed86\-42fb\-8065\-f7b30253a2c7\.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0600347Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0619749Z /github/runner_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0626598Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-af440b38\-ed86\-42fb\-8065\-f7b30253a2c7\.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0664453Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0692578Z /github/runner_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0698915Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-af440b38\-ed86\-42fb\-8065\-f7b30253a2c7\.config
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0736773Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Verify Frozen Scope	Post Check out repository	2026-12-01T16:20:19.0942142Z Removing credentials config '/home/runner/work/_temp/git-credentials-af440b38-ed86-42fb-8065-f7b30253a2c7.config'
+Verify Frozen Scope	Complete job	﻿2026-12-01T16:20:19.1074380Z Cleaning up orphan processes

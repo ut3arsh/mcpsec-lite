@@ -1,11 +1,12 @@
-=== ruff format --check . ===
-168 files already formatted
-
-=== ruff check . ===
+$ C:\Users\BIT PATNA\AppData\Local\Programs\Python\Python314\python.exe scripts/verify_frozen.py --tag v0.2-frozen
+PASS: Frozen scope (18 scope entries) unchanged between v0.2-frozen (0e67014e61a3) and HEAD (1cc0658843e2).
+exit=0
+$ ruff format --check .
+171 files already formatted
+exit=0
+$ ruff check .
 All checks passed!
-
-=== mypy --strict mcpsec_core proxy cli tests benchmark scripts ===
+exit=0
+$ mypy --strict mcpsec_core proxy cli tests benchmark scripts
 Success: no issues found in 92 source files
-
-=== python scripts/verify_frozen.py --tag v0.2-frozen ===
-PASS: Frozen scope (18 scope entries) unchanged between v0.2-frozen (0e67014e61a3) and HEAD (f323181ba231).
+exit=0
