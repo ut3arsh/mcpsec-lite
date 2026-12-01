@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -369,7 +370,7 @@ def test_adr021_property_random_allowlists_and_exemptions(
 
 
 def test_adr021_committed_configs_and_examples_audit() -> None:
-    """Audit all C0-C7 configs and examples/policies/ under ADR-021 without mutating them."""
+    """Audit C0-C7 benchmark configs under ADR-021 without mutating them."""
     for clean_cfg in ("C5.yaml", "C6.yaml", "C7.yaml", "E4b.yaml", "E5.yaml"):
         _, _, warns = load_policy_file(REPO_ROOT / "benchmark" / "configs" / clean_cfg)
         assert not any("without appearing in taint_sources.untrusted_content" in w for w in warns)
@@ -387,16 +388,68 @@ def test_adr021_committed_configs_and_examples_audit() -> None:
         errs = [e for e in exc_info.value.errors if e["code"] == "ERR_TAINT_SOURCE_MISSING"]
         assert errs and "github.list_issues" in errs[0]["message"]
 
-    with pytest.raises(PolicyError) as exc_ex:
-        load_policy_file(REPO_ROOT / "examples" / "policies" / "dev-agent.yaml")
-    ex_missing = {
-        e["path"].split(".")[-2] + "." + e["path"].split(".")[-1]
-        for e in exc_ex.value.errors
-        if e["code"] == "ERR_TAINT_SOURCE_MISSING"
-    }
-    assert ex_missing == {
-        "github.get_file_contents",
-        "github.list_issues",
-        "github.list_pull_requests",
-        "github.search_repositories",
-    }
+
+def test_every_shipped_example_and_readme_policy_loads() -> None:
+    """Every shipped example policy, README YAML snippet, and schema §11 policy must load cleanly."""
+    # 1. All YAML files shipped under examples/policies/
+    example_files = sorted((REPO_ROOT / "examples" / "policies").glob("*.yaml"))
+    assert example_files, "Expected at least one policy file under examples/policies/"
+    for policy_path in example_files:
+        pol, _, warns = load_policy_file(policy_path)
+        assert pol.version == 1
+        assert not any("without appearing in taint_sources.untrusted_content" in w for w in warns)
+
+    # 2. All YAML policy blocks / snippets in README.md
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    yaml_blocks = re.findall(r"```yaml\s*\n(.*?)```", readme_text, flags=re.DOTALL)
+    assert yaml_blocks, "Expected at least one YAML policy snippet in README.md"
+    for block in yaml_blocks:
+        parsed_obj: object = yaml.safe_load(block)
+        assert isinstance(parsed_obj, dict)
+        if "version" in parsed_obj and "policies" in parsed_obj:
+            pol_readme, _, _ = load_policy_text(block)
+            assert pol_readme.version == 1
+            continue
+
+        # Partial snippet (e.g., taint_sources + flow_rules): wrap with minimal capabilities & allowlist
+        caps: dict[str, list[str]] = {"http.post": ["egress"]}
+        allowed_tools: dict[str, dict[str, object]] = {"http.post": {}}
+        taint_section = parsed_obj.get("taint_sources")
+        if isinstance(taint_section, dict):
+            for _label, entries in taint_section.items():
+                if isinstance(entries, list):
+                    for entry in entries:
+                        if isinstance(entry, dict):
+                            t_id = entry.get("tool")
+                            if isinstance(t_id, str):
+                                caps[t_id] = (
+                                    ["read"] if t_id.startswith("fs.") else ["network_read"]
+                                )
+                                allowed_tools[t_id] = {}
+
+        complete_doc: dict[str, object] = {
+            "version": 1,
+            "mode": "enforce",
+            "capabilities": caps,
+            "policies": [{"agent": "*", "tools": allowed_tools}],
+        }
+        for key, val in parsed_obj.items():
+            complete_doc[key] = val
+        pol_wrapped, _, warns_wrapped = load_policy_text(
+            yaml.safe_dump(complete_doc, sort_keys=False)
+        )
+        assert pol_wrapped.version == 1
+        assert not any(
+            "without appearing in taint_sources.untrusted_content" in w for w in warns_wrapped
+        )
+
+    # 3. Complete minimal example in docs/policy_schema.md §11
+    schema_text = (REPO_ROOT / "docs" / "policy_schema.md").read_text(encoding="utf-8")
+    minimal_section = schema_text.split("## 11. Complete minimal example", 1)[1]
+    schema_yaml_blocks = re.findall(r"```yaml\s*\n(.*?)```", minimal_section, flags=re.DOTALL)
+    assert schema_yaml_blocks, "Expected YAML example in docs/policy_schema.md §11"
+    pol_schema, _, warns_schema = load_policy_text(schema_yaml_blocks[0])
+    assert pol_schema.version == 1
+    assert not any(
+        "without appearing in taint_sources.untrusted_content" in w for w in warns_schema
+    )

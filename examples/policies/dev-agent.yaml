@@ -47,8 +47,8 @@ policies:
         domain_allowlist: ["api.github.com", "raw.githubusercontent.com", "*.github.com", "httpbin.org"]
       github.get_issue: {}
       github.get_pull_request: {}
-      github.get_file_contents:
-        path_allowlist: ["src/**", "docs/**", "*.md"]
+      # Remote GitHub tool has no local path_allowlist adapter (ADR-020)
+      github.get_file_contents: {}
       github.list_issues: {}
       github.list_pull_requests: {}
       github.search_repositories: {}
@@ -65,6 +65,10 @@ taint_sources:
   untrusted_content:
     - tool: github.get_issue
     - tool: github.get_pull_request
+    - tool: github.get_file_contents
+    - tool: github.list_issues
+    - tool: github.list_pull_requests
+    - tool: github.search_repositories
     - tool: fetch.fetch
   private_data:
     - tool: fs.read_file
