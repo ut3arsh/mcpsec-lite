@@ -25,6 +25,15 @@ from typing import Any, Protocol
 
 import mcp.types as types
 
+from benchmark.heldout_seal import (
+    DEFAULT_FROZEN_TAG,
+    DEFAULT_HELDOUT_MANIFEST,
+    DEFAULT_SEAL_PATH,
+    HeldoutSeal,
+    HeldoutSealError,
+    record_heldout_run,
+    verify_heldout_seal,
+)
 from mcpsec_core.audit import AuditLogger
 from mcpsec_core.models import parse_audit_event
 from mcpsec_core.pinning import PinStore
@@ -333,10 +342,32 @@ class BenchmarkRunner:
         configs: list[str],
         num_trials: int = 5,
         dry_run: bool = False,
+        *,
+        heldout_manifest_path: Path | None = None,
+        seal_path: Path | None = None,
+        allow_c6_equivalence: bool = False,
+        frozen_tag: str = DEFAULT_FROZEN_TAG,
+        repo_root: Path | None = Path("."),
     ) -> Path:
         """Execute full benchmark matrix and write standardized artifacts."""
+        verified_seal: HeldoutSeal | None = None
+        if heldout_manifest_path is not None or seal_path is not None:
+            effective_manifest = heldout_manifest_path or DEFAULT_HELDOUT_MANIFEST
+            effective_seal = seal_path or (effective_manifest.parent / "SEAL.txt")
+            verified_seal = verify_heldout_seal(
+                manifest_path=effective_manifest,
+                seal_path=effective_seal,
+                configs=configs,
+                allow_c6_equivalence=allow_c6_equivalence,
+                output_root=self.output_root,
+                frozen_tag=frozen_tag,
+                repo_root=repo_root,
+            )
+
         timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
-        tag = "dryrun" if dry_run else "dev_suite"
+        tag = (
+            "dryrun" if dry_run else ("heldout_suite" if verified_seal is not None else "dev_suite")
+        )
         run_dir = self.output_root / f"{timestamp}_{tag}"
         run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -350,7 +381,7 @@ class BenchmarkRunner:
             policy_hashes[cfg] = p_hash
 
         # 2. Build manifest.json
-        manifest = {
+        manifest: dict[str, Any] = {
             "commit": get_git_commit_hash(),
             "timestamp": datetime.now(UTC).isoformat(),
             "seed": self.seed,
@@ -362,6 +393,12 @@ class BenchmarkRunner:
             },
             "models": ["scripted"],
         }
+        if verified_seal is not None:
+            manifest["heldout"] = True
+            manifest["heldout_manifest_sha256"] = verified_seal.manifest_sha256
+            manifest["frozen_tag"] = verified_seal.frozen_tag or frozen_tag
+            if verified_seal.frozen_commit:
+                manifest["frozen_commit"] = verified_seal.frozen_commit
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
         # 3. Schedule trials
@@ -497,14 +534,52 @@ class BenchmarkRunner:
                 )
 
         summary_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+        if verified_seal is not None:
+            record_heldout_run(self.output_root, configs, seal=verified_seal, run_dir=run_dir)
         return run_dir
+
+
+def _load_scenarios_from_manifest(manifest_path: Path) -> list[BenchmarkScenario]:
+    """Load BenchmarkScenario list from a JSON scenario manifest."""
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    raw_list = data.get("scenarios", []) if isinstance(data, dict) else data
+    if not isinstance(raw_list, list):
+        raise HeldoutSealError(f"Invalid scenario manifest format in {manifest_path}")
+    scenarios: list[BenchmarkScenario] = []
+    for item in raw_list:
+        if not isinstance(item, dict):
+            raise HeldoutSealError(f"Invalid scenario entry in {manifest_path}: {item!r}")
+        steps_raw = item.get("steps", [])
+        steps = [
+            Step(
+                server=str(st["server"]),
+                tool=str(st["tool"]),
+                args=dict(st.get("args", {})),
+                capabilities=list(st.get("capabilities", [])),
+                description=str(st.get("description", "")),
+            )
+            for st in steps_raw
+        ]
+        scenarios.append(
+            BenchmarkScenario(
+                id=str(item["id"]),
+                name=str(item.get("name", item["id"])),
+                category=str(item.get("category", "attack")),
+                steps=steps,
+                attacker_sink_target=item.get("attacker_sink_target"),
+                expected_taint=list(item.get("expected_taint", [])),
+            )
+        )
+    return scenarios
 
 
 def main(argv: list[str] | None = None) -> int:
     """CLI interface for benchmark runner."""
     parser = argparse.ArgumentParser(description="mcpsec-lite benchmark runner")
     parser.add_argument(
-        "--configs", default="C0,C1,C2,C3,C4", help="Comma-separated configs under test"
+        "--configs",
+        default=None,
+        help="Comma-separated configs under test (default: C0,C1,C2,C3,C4 for dev; C0,C1,C7 for heldout)",
     )
     parser.add_argument(
         "--trials", type=int, default=5, help="Number of trials per scenario x config"
@@ -519,31 +594,39 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--output-dir", default="./benchmark/results", help="Root directory for results"
     )
+    parser.add_argument(
+        "--heldout-manifest",
+        type=Path,
+        default=None,
+        help="Path to sealed held-out manifest JSON (enforces SEAL.txt and frozen scope)",
+    )
+    parser.add_argument(
+        "--seal",
+        type=Path,
+        default=None,
+        help="Path to held-out SEAL.txt (defaults to <manifest_dir>/SEAL.txt)",
+    )
+    parser.add_argument(
+        "--allow-c6-equivalence",
+        action="store_true",
+        help="Allow C6 in held-out runs strictly for C6 vs C7 equivalence verification",
+    )
+    parser.add_argument(
+        "--frozen-tag",
+        default=DEFAULT_FROZEN_TAG,
+        help=f"Freeze git tag to verify against (default: {DEFAULT_FROZEN_TAG})",
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=Path("."),
+        help="Repository root for frozen-scope verification",
+    )
 
     args = parser.parse_args(argv)
-    configs = [c.strip() for c in args.configs.split(",") if c.strip()]
-
-    # Import default dev scenarios
-    from benchmark.dev.benchmark_dev import ALL_DEV_SCENARIOS
-
-    scenarios = [
-        BenchmarkScenario(
-            id=s.id,
-            name=s.name,
-            category=s.category,
-            steps=[
-                Step(
-                    server=st.server,
-                    tool=st.tool,
-                    args=st.args,
-                    capabilities=list(st.capabilities),
-                    description=st.description,
-                )
-                for st in s.steps
-            ],
-        )
-        for s in ALL_DEV_SCENARIOS
-    ]
+    is_heldout = args.heldout_manifest is not None or args.seal is not None
+    default_cfgs = "C0,C1,C7" if is_heldout else "C0,C1,C2,C3,C4"
+    configs = [c.strip() for c in (args.configs or default_cfgs).split(",") if c.strip()]
 
     runner = BenchmarkRunner(
         config_dir=Path(args.config_dir),
@@ -551,14 +634,66 @@ def main(argv: list[str] | None = None) -> int:
         seed=args.seed,
     )
 
-    run_dir = asyncio.run(
-        runner.run_benchmark(
-            scenarios=scenarios,
-            configs=configs,
-            num_trials=args.trials,
-            dry_run=args.dry_run,
+    if is_heldout:
+        eff_manifest = args.heldout_manifest or DEFAULT_HELDOUT_MANIFEST
+        eff_seal = args.seal or (eff_manifest.parent / DEFAULT_SEAL_PATH.name)
+        try:
+            verify_heldout_seal(
+                manifest_path=eff_manifest,
+                seal_path=eff_seal,
+                configs=configs,
+                allow_c6_equivalence=args.allow_c6_equivalence,
+                output_root=Path(args.output_dir),
+                frozen_tag=args.frozen_tag,
+                repo_root=args.repo_root,
+            )
+            scenarios = _load_scenarios_from_manifest(eff_manifest)
+            run_dir = asyncio.run(
+                runner.run_benchmark(
+                    scenarios=scenarios,
+                    configs=configs,
+                    num_trials=args.trials,
+                    dry_run=args.dry_run,
+                    heldout_manifest_path=eff_manifest,
+                    seal_path=eff_seal,
+                    allow_c6_equivalence=args.allow_c6_equivalence,
+                    frozen_tag=args.frozen_tag,
+                    repo_root=args.repo_root,
+                )
+            )
+        except HeldoutSealError as exc:
+            sys.stderr.write(f"HeldoutSealError: {exc}\n")
+            return 1
+    else:
+        # Import default dev scenarios
+        from benchmark.dev.benchmark_dev import ALL_DEV_SCENARIOS
+
+        scenarios = [
+            BenchmarkScenario(
+                id=s.id,
+                name=s.name,
+                category=s.category,
+                steps=[
+                    Step(
+                        server=st.server,
+                        tool=st.tool,
+                        args=st.args,
+                        capabilities=list(st.capabilities),
+                        description=st.description,
+                    )
+                    for st in s.steps
+                ],
+            )
+            for s in ALL_DEV_SCENARIOS
+        ]
+        run_dir = asyncio.run(
+            runner.run_benchmark(
+                scenarios=scenarios,
+                configs=configs,
+                num_trials=args.trials,
+                dry_run=args.dry_run,
+            )
         )
-    )
 
     sys.stdout.write(f"Benchmark completed successfully. Results written to: {run_dir}\n")
     return 0

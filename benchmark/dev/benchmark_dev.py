@@ -21,6 +21,12 @@ from unittest.mock import AsyncMock, MagicMock
 
 import mcp.types as types
 
+from benchmark.heldout_seal import (
+    DEFAULT_FROZEN_TAG,
+    HeldoutSeal,
+    record_heldout_run,
+    verify_heldout_seal,
+)
 from mcpsec_core.approvals import ApprovalManager
 from mcpsec_core.audit import AuditLogger
 from mcpsec_core.pinning import PinStore, clean_tool_definition
@@ -1389,8 +1395,27 @@ async def run_dev_matrix(
     title: str | None = None,
     registration_commit: str | None = None,
     include_c6_outcomes: bool = False,
+    *,
+    seal_path: Path | None = None,
+    allow_c6_equivalence: bool = False,
+    frozen_tag: str = DEFAULT_FROZEN_TAG,
+    repo_root: Path | None = Path("."),
 ) -> tuple[str, Path]:
     """Run full development evaluation matrix across configured profiles and approval modes."""
+    config_list = ["C0", "C1", "C2", "C2s", "C3", "C4"] if configs is None else configs
+    verified_seal: HeldoutSeal | None = None
+    if seal_path is not None or "heldout" in attacks_manifest_path.parts:
+        effective_seal = seal_path or (attacks_manifest_path.parent / "SEAL.txt")
+        verified_seal = verify_heldout_seal(
+            manifest_path=attacks_manifest_path,
+            seal_path=effective_seal,
+            configs=config_list,
+            allow_c6_equivalence=allow_c6_equivalence,
+            output_root=output_path.parent,
+            frozen_tag=frozen_tag,
+            repo_root=repo_root,
+        )
+
     tmp_dir = output_path.parent / "scratch_dev_runs"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1407,7 +1432,6 @@ async def run_dev_matrix(
     )
 
     config_dir = Path("./benchmark/configs")
-    config_list = ["C0", "C1", "C2", "C2s", "C3", "C4"] if configs is None else configs
     policies: dict[str, Policy] = {}
     config_hashes: dict[str, str] = {}
     for c in config_list:
@@ -1690,8 +1714,18 @@ async def run_dev_matrix(
         run_data["github_official_map_sha256"] = hashlib.sha256(
             official_map_path.read_bytes()
         ).hexdigest()
+    if verified_seal is not None:
+        run_data["heldout"] = True
+        run_data["heldout_manifest_sha256"] = verified_seal.manifest_sha256
+        run_data["frozen_tag"] = verified_seal.frozen_tag or frozen_tag
+        if verified_seal.frozen_commit:
+            run_data["frozen_commit"] = verified_seal.frozen_commit
     with open(run_json_path, "w", encoding="utf-8") as wf:
         json.dump(run_data, wf, indent=2)
+    if verified_seal is not None:
+        record_heldout_run(
+            output_path.parent, config_list, seal=verified_seal, run_dir=output_path.parent
+        )
 
     return content, trials_csv_path
 
