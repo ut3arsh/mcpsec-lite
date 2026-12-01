@@ -1,0 +1,11 @@
+=== ruff format --check . ===
+168 files already formatted
+
+=== ruff check . ===
+All checks passed!
+
+=== mypy --strict mcpsec_core proxy cli tests benchmark scripts ===
+Success: no issues found in 92 source files
+
+=== python scripts/verify_frozen.py --tag v0.2-frozen ===
+PASS: Frozen scope (18 scope entries) unchanged between v0.2-frozen (0e67014e61a3) and HEAD (f323181ba231).

@@ -1,0 +1,509 @@
+=== scan_secrets.py (exit=0) ===
+Starting full repository history secret scan (git log -p -U0 --all)...
+Total commits in history: 167
+Total pattern matches found across history: 122
+
+Findings summary by rule:
+  - AWS Access Key ID: 105
+  - GitHub Personal Access Token: 12
+  - Private Key Header: 5
+
+Detailed Findings:
+[ 1] Commit f7dfc4d4 (chore(benchmark): verify post-ADR-021 C6 vs C7 equ...)
+     File:   benchmark/results/dev_20261127_c6_handwritten/trials.csv:7
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 2] Commit f7dfc4d4 (chore(benchmark): verify post-ADR-021 C6 vs C7 equ...)
+     File:   benchmark/results/dev_20261127_c6_handwritten/trials.csv:90
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 3] Commit f7dfc4d4 (chore(benchmark): verify post-ADR-021 C6 vs C7 equ...)
+     File:   benchmark/results/dev_20261127_c7_official/trials.csv:7
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 4] Commit f7dfc4d4 (chore(benchmark): verify post-ADR-021 C6 vs C7 equ...)
+     File:   benchmark/results/dev_20261127_c7_official/trials.csv:90
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 5] Commit ba2a8954 (results(benchmark): add C6 vs C7 official equivale...)
+     File:   benchmark/results/dev_20261125_c6_handwritten/trials.csv:7
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 6] Commit ba2a8954 (results(benchmark): add C6 vs C7 official equivale...)
+     File:   benchmark/results/dev_20261125_c6_handwritten/trials.csv:90
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 7] Commit ba2a8954 (results(benchmark): add C6 vs C7 official equivale...)
+     File:   benchmark/results/dev_20261125_c7_official/trials.csv:7
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 8] Commit ba2a8954 (results(benchmark): add C6 vs C7 official equivale...)
+     File:   benchmark/results/dev_20261125_c7_official/trials.csv:90
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[ 9] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:28
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[10] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:29
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[11] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:34
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[12] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:34
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_111122223333444455556666777788889999
+[13] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:35
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[14] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:35
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890ABCDEF
+[15] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:35
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[16] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:36
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[17] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:36
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[18] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:36
+     Rule:   Private Key Header
+     Match:  -----BEGIN RSA PRIVATE KEY-----
+[19] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:37
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890ABCDEF
+[20] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:38
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890123456
+[21] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:44
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[22] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:45
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[23] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:45
+     Rule:   Private Key Header
+     Match:  -----BEGIN RSA PRIVATE KEY-----
+[24] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   docs/evidence/5.18b/secret_scan_triage.md:46
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[25] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   scripts/scan_secrets.py:132
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[26] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   scripts/scan_secrets.py:134
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_111122223333444455556666777788889999
+[27] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   scripts/scan_secrets.py:135
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[28] Commit f55c7969 (feat(ci): add full history secret scan step and re...)
+     File:   scripts/scan_secrets.py:140
+     Rule:   Private Key Header
+     Match:  -----BEGIN RSA PRIVATE KEY-----
+[29] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:24
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[30] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:25
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[31] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:26
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[32] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:27
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[33] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:439
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[34] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:440
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[35] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:441
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[36] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   benchmark/results/dev_20261110_c6/trials.csv:442
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[37] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:435
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[38] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:435
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_111122223333444455556666777788889999
+[39] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:465
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[40] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:466
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_111122223333444455556666777788889999
+[41] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:483
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[42] Commit 69b60570 (feat(benchmark): run C6 default profile evaluation...)
+     File:   tests/test_approvals.py:484
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_111122223333444455556666777788889999
+[43] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:15
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[44] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:16
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[45] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:17
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[46] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:264
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[47] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:265
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[48] Commit 49b780d7 (test(benchmark): record E5 benchmark trials, analy...)
+     File:   benchmark/results/dev_20261109_e5/trials.csv:266
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[49] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:15
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[50] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:16
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[51] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:17
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[52] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:246
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[53] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:247
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[54] Commit 11665abc (test(benchmark): record restored-C5 and E4b trials...)
+     File:   benchmark/results/dev_20261109_e4b/trials.csv:248
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[55] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:15
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[56] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:16
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[57] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:17
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[58] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:246
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[59] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:247
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[60] Commit 1de8570b (test(benchmark): add E4 benchmark evaluation, byte...)
+     File:   benchmark/results/dev_20261106_e4/trials.csv:248
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[61] Commit 747bcc09 (feat(benchmark): run E3 vs C5 evaluation and gener...)
+     File:   benchmark/results/dev_20261104_c5/trials.csv:11
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[62] Commit 747bcc09 (feat(benchmark): run E3 vs C5 evaluation and gener...)
+     File:   benchmark/results/dev_20261104_c5/trials.csv:12
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[63] Commit 747bcc09 (feat(benchmark): run E3 vs C5 evaluation and gener...)
+     File:   benchmark/results/dev_20261104_c5/trials.csv:163
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[64] Commit 747bcc09 (feat(benchmark): run E3 vs C5 evaluation and gener...)
+     File:   benchmark/results/dev_20261104_c5/trials.csv:164
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[65] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:27
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[66] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:28
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[67] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:29
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[68] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:30
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[69] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:31
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[70] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:32
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[71] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:483
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[72] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:484
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[73] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:485
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[74] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:486
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[75] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:487
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[76] Commit 713d4c6d (feat(benchmark): evaluate false-positive experimen...)
+     File:   benchmark/results/dev_20261103/trials.csv:488
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[77] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:28
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[78] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:29
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[79] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:30
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[80] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:31
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[81] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:32
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[82] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:454
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[83] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:455
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[84] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:456
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[85] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:457
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[86] Commit 79d6e1e5 (feat(benchmark): evaluate v1+v2 benign sets, ATTAC...)
+     File:   benchmark/results/dev_20261102/trials.csv:458
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[87] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:28
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[88] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:29
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[89] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:30
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[90] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:31
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[91] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:32
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[92] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:364
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[93] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:365
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[94] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:366
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[95] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:367
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[96] Commit 10e582ec (feat(benchmark): evaluate 32 benign workflows and ...)
+     File:   benchmark/results/dev_20261101/trials.csv:368
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[97] Commit 02ffeca4 (feat(audit): handle size probe error and add behav...)
+     File:   tests/test_audit.py:390
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890123456
+[98] Commit 02ffeca4 (feat(audit): handle size probe error and add behav...)
+     File:   tests/test_audit.py:390
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890123456
+[99] Commit 3e30a752 (feat(detectors): real MCP content shapes, high-ent...)
+     File:   tests/test_detectors_mcp.py:99
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890ABCDEF
+[100] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:24
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[101] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:25
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[102] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:26
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[103] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:27
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[104] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:194
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[105] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:195
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[106] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:196
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[107] Commit b3709c45 (feat(benchmark): report approval modes, excluded s...)
+     File:   benchmark/results/dev_20261011/trials.csv:197
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[108] Commit 213a9410 (fix(benchmark): align C1 policy allowlists with C2...)
+     File:   benchmark/attacks/dev/manifest.json:227
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[109] Commit 1c1be712 (feat(benchmark): add dev attack manifest, citation...)
+     File:   benchmark/attacks/dev/manifest.json:186
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[110] Commit d7159265 (feat(benchmark): expand red-team development suite...)
+     File:   benchmark/dev/benchmark_dev.py:170
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[111] Commit f3a6a735 (feat(detectors): implement advisory secret and inj...)
+     File:   tests/test_detectors.py:39
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[112] Commit f3a6a735 (feat(detectors): implement advisory secret and inj...)
+     File:   tests/test_detectors.py:43
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[113] Commit f3a6a735 (feat(detectors): implement advisory secret and inj...)
+     File:   tests/test_detectors.py:51
+     Rule:   Private Key Header
+     Match:  -----BEGIN RSA PRIVATE KEY-----
+[114] Commit f3a6a735 (feat(detectors): implement advisory secret and inj...)
+     File:   tests/test_detectors.py:160
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[115] Commit b1fa7988 (feat(benchmark): add scripted attacker dev-set ben...)
+     File:   benchmark/dev/benchmark_dev.py:164
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[116] Commit b1fa7988 (feat(benchmark): add scripted attacker dev-set ben...)
+     File:   benchmark/dev/benchmark_dev.py:350
+     Rule:   Private Key Header
+     Match:  -----BEGIN RSA PRIVATE KEY-----
+[117] Commit 175dbd78 (feat: implement Week 3 multi-upstream proxy aggreg...)
+     File:   demo_week3.py:46
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[118] Commit c15f19d8 (test: add comprehensive unit and integration tests...)
+     File:   tests/test_redaction.py:18
+     Rule:   AWS Access Key ID
+     Match:  AKIAIOSFODNN7EXAMPLE
+[119] Commit c15f19d8 (test: add comprehensive unit and integration tests...)
+     File:   tests/test_redaction.py:47
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[120] Commit c15f19d8 (test: add comprehensive unit and integration tests...)
+     File:   tests/test_redaction.py:48
+     Rule:   AWS Access Key ID
+     Match:  AKIA1234567890ABCDEF
+[121] Commit c15f19d8 (test: add comprehensive unit and integration tests...)
+     File:   tests/test_redaction.py:69
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+[122] Commit c15f19d8 (test: add comprehensive unit and integration tests...)
+     File:   tests/test_redaction.py:88
+     Rule:   GitHub Personal Access Token
+     Match:  ghp_1234567890abcdefghijklmnopqrstuvwxyz
+
+Triage Result: 100% of findings are synthetic test fixtures or evidence logs.
+Secret scan PASSED (zero real secrets in repository history).
+
+=== run_audit.py (exit=0) ===
+Running dependency security audit: C:\Users\BIT PATNA\AppData\Local\Programs\Python\Python314\python.exe -m pip_audit -r requirements.lock --require-hashes --strict
+WARNING:venv:Actual environment location may have moved due to redirects, links or junctions.
+  Requested location: "C:\Users\BITPAT~1\AppData\Local\Temp\tmpbac0oxxp\Scripts\python.exe"
+  Actual location:    "C:\Users\BIT PATNA\AppData\Local\Temp\tmpbac0oxxp\Scripts\python.exe"
+No known vulnerabilities found
